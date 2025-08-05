@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Eğitmen Paneli</title>
+</head>
+<body>
+    <h1>Merhaba, {{ egitmen.ad }}</h1>
+
+    <!-- 📤 CV YÜKLEME -->
+    <h3>CV Yükle</h3>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="cv" required>
+        <button type="submit">Yükle</button>
+    </form>
+
+    <!-- 🔗 CV GÖSTERME -->
+    {% if egitmen.cv %}
+        <p>Mevcut CV: <a href="{{ egitmen.cv.url }}" target="_blank">CV'yi Görüntüle</a></p>
+    {% endif %}
+
+    <!-- 📚 VERİLEN KURSLAR -->
+    <h2>Verdiğiniz Kurslar</h2>
+    <ul>
+        {% for kurs in kurslar %}
+            <li>
+                <strong>{{ kurs.ad }}</strong> - {{ kurs.baslangic_tarihi }} → {{ kurs.bitis_tarihi }}
+                <ul>
+                    <li><strong>Kursiyerler:</strong></li>
+                    <ul>
+                        {% for kursiyer in kurs.kursiyer_set.all %}
+                            <li>{{ kursiyer.ad }} {{ kursiyer.soyad }}</li>
+                        {% empty %}
+                            <li>Henüz kursiyer yok.</li>
+                        {% endfor %}
+                    </ul>
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

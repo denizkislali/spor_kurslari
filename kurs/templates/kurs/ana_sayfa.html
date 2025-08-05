@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spor Kursları</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 text-center">
+    <h1 class="mb-4">
+        🏅 <span class="text-primary">Spor Kursları</span> <span class="text-dark">Ana Sayfa</span>
+    </h1>
+
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{% url 'kursiyer_portal' %}" class="btn btn-primary btn-lg">👤 Kursiyer</a>
+
+        <a href="/admin/" class="btn btn-outline-dark btn-lg">
+            Admin Paneli
+        </a>
+
+        <a href="{% url 'egitmen_giris' %}" class="btn btn-outline-primary btn-lg">
+    Eğitmen Girişi
+</a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ egitmen.ad }} - CV</title>
+</head>
+<body>
+    <h2>{{ egitmen.ad }} - CV</h2>
+
+    {% if egitmen.cv %}
+        <p>
+            <a href="{{ egitmen.cv.url }}" target="_blank">📄 CV Dosyasını Aç</a>
+        </p>
+    {% else %}
+        <p>Bu eğitmene ait bir CV bulunamadı.</p>
+    {% endif %}
+</body>
+</html>
+
